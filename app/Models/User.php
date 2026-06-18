@@ -45,4 +45,9 @@ class User extends Authenticatable implements FilamentUser
     {
         return in_array($this->role, ['admin', 'sales']);
     }
+
+    public function assignedOrders()
+    {
+        return $this->hasMany(Order::class, 'rider_id');
+    }
 }

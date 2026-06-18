@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Orders\Schemas;
 
 use Filament\Forms\Components\Select;
 use Filament\Schemas\Schema;
+use App\Models\User;
 
 class OrderForm
 {
@@ -23,6 +24,15 @@ class OrderForm
                 ])
                 ->required()
                 ->native(false),
+
+                Select::make('rider_id')
+                    ->label('Assign Rider')
+                    ->placeholder('Select a rider')
+                    ->options(
+                        User::where('role', 'rider')->pluck('name', 'id')
+                    )
+                    ->searchable()
+                    ->native(false)
             ]);
     }
 }

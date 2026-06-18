@@ -46,6 +46,14 @@ class OrdersTable
                     ->sortable()
                     ->searchable(),
 
+                TextColumn::make('rider.name')
+                    ->label('Assigned Rider')
+                    ->placeholder('Not Assigned')
+                    ->badge()
+                    ->searchable()
+                    ->sortable()
+                    ->color('gray'),
+
                 TextColumn::make('delivery_address')
                     ->label('Rider Directions')
                     ->limit(50)
